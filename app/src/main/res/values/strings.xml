@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">X5 Lite Launcher</string>
+    <string name="accessibility_service_label">X5 Lite Button Launcher</string>
+    <string name="accessibility_service_summary">Launches your chosen app when you press the GameSir X5 Lite button.</string>
+    <string name="accessibility_service_description">Listens for physical button presses from your GameSir X5 Lite controller (such as the GameSir/Guide button or a custom combo) and opens your chosen app. Does not read screen text, passwords, or personal content.</string>
+</resources>

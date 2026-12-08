@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X5 Lite Launcher — GameSir X5 Lite Button-to-App Launcher for Android</title>
+  <meta name="description" content="Open-source, zero-internet Android app that maps the GameSir X5 Lite button (and custom combos) to launch any app with minimal background RAM & CPU." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%23FA6957'/%3E%3Ccircle cx='54' cy='54' r='30' fill='%23141416'/%3E%3Cpath d='M68 44 A17 17 0 1 0 70 59 H55' fill='none' stroke='%23FAD865' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 51.5 L69.5 59 L60 66.5' fill='none' stroke='%23D4EE79' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #141416;
+      --surface: #1e1e22;
+      --pill: #2b2b30;
+      --border: #323238;
+      --ink: #141416;
+      --ink-muted: #3a3a40;
+      --text: #f6f6f8;
+      --muted: #9c9ca6;
+      --lime: #d4ee79;
+      --gold: #fad865;
+      --coral: #fa6957;
+      --mist: #ecece8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    /* Top Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(250, 105, 87, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+    .pill-btn:hover { transform: translateY(-2px); }
+    .pill-gold { background: var(--gold); color: var(--ink); }
+    .pill-dark { background: var(--pill); color: var(--text); border: 1px solid var(--border); }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lime);
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .trust-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 600;
+    }
+
+    /* Phone Preview Mockup */
+    .phone-frame {
+      background: #0e0e10;
+      border: 2px solid var(--border);
+      border-radius: 36px;
+      padding: 18px 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mock-add {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .mock-status {
+      background: var(--surface);
+      border: 1px solid rgba(212, 238, 121, 0.45);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mock-card {
+      border-radius: 22px;
+      padding: 14px;
+      color: var(--ink);
+    }
+    .mock-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .mock-meta { font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 10px; }
+    .mock-bar {
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mock-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Feature Cards Grid */
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 44px 0 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      border-radius: 28px;
+      padding: 22px;
+      color: var(--ink);
+    }
+    .card.lime { background: var(--lime); }
+    .card.gold { background: var(--gold); }
+    .card.coral { background: var(--coral); }
+    .card.mist { background: var(--mist); }
+    .card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Setup & Transparency Section */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .steps strong { color: var(--text); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--text); font-weight: 700; }
+    td { color: var(--muted); }
+    code {
+      background: var(--pill);
+      color: var(--lime);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 108 108" width="40" height="40">
+            <rect width="108" height="108" fill="#FA6957" />
+            <circle cx="54" cy="54" r="30" fill="#141416" />
+            <path d="M68 44 A17 17 0 1 0 70 59 H55" fill="none" stroke="#FAD865" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M60 51.5 L69.5 59 L60 66.5" fill="none" stroke="#D4EE79" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span>X5 Lite Launcher</span>
+      </div>
+      <div class="nav-links">
+        <a class="pill-btn pill-dark" href="https://github.com/Thymesoni/X5LiteLauncher">Source Code</a>
+        <a class="pill-btn pill-gold" href="https://github.com/Thymesoni/X5LiteLauncher/releases/latest">Download v1.0</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Open Source • Android 8.0+ • Zero Internet</div>
+        <h1>Launch any app with your GameSir X5 Lite button.</h1>
+        <p>
+          Map the GameSir (G) button—or custom combos like <strong>G + A</strong> and <strong>G + B</strong>—to instantly open your favorite emulator frontend, cloud gaming app, or launcher. Built to stay ultra-lightweight in the background.
+        </p>
+        <div class="cta-row">
+          <a class="pill-btn pill-gold" href="https://github.com/Thymesoni/X5LiteLauncher/releases/latest">Download APK (v1.0)</a>
+          <a class="pill-btn pill-dark" href="https://github.com/Thymesoni/X5LiteLauncher">View on GitHub</a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-chip">No INTERNET permission</span>
+          <span class="trust-chip">Isolated :listener RAM</span>
+          <span class="trust-chip">MIT Licensed</span>
+        </div>
+      </div>
+
+      <div class="phone-frame" aria-hidden="true">
+        <div class="mock-top">
+          <span class="mock-add">+ Add Mapping</span>
+          <span style="font-size: 12px; color: var(--lime); font-weight: 700;">● Live</span>
+        </div>
+        <div class="mock-status">
+          <span class="dot"></span>
+          <span><strong>GameSir-X5 Lite</strong> • Connected</span>
+        </div>
+        <div class="mock-card" style="background: var(--lime);">
+          <h3>Daijisho</h3>
+          <div class="mock-meta">GameSir (G) • Double Press • USB Auto</div>
+          <div class="mock-bar">
+            <span>Tap card to edit</span>
+            <span class="mock-badge" style="background: var(--lime);">Active</span>
+          </div>
+        </div>
+        <div class="mock-card" style="background: var(--gold);">
+          <h3>Moonlight</h3>
+          <div class="mock-meta">G + A • Combo</div>
+          <div class="mock-bar">
+            <span>Tap card to edit</span>
+            <span class="mock-badge" style="background: var(--gold);">Active</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Designed for the X5 Lite</h2>
+    <div class="grid">
+      <div class="card lime">
+        <h3>Interactive X5 Lite Blueprint</h3>
+        <p>Tap buttons directly on a visual GameSir X5 Lite controller schematic or switch to a clean list—no confusing keycode numbers required.</p>
+      </div>
+      <div class="card gold">
+        <h3>Smart Button Combos</h3>
+        <p>Bind combos like G + A or G + B alongside single-press G without blocking normal A/B gameplay or clashing with GameSir's built-in View + Menu mode switch.</p>
+      </div>
+      <div class="card coral">
+        <h3>Per-Mapping USB Auto-Launch</h3>
+        <p>Pick any mapping to launch automatically the instant you snap your phone into your GameSir X5 Lite over USB-C.</p>
+      </div>
+      <div class="card mist">
+        <h3>Minimal Background Footprint</h3>
+        <p>The Accessibility Service runs in an isolated <code>:listener</code> process with zero UI/Compose in RAM once closed, and rejects unbound gameplay keys in O(1) with zero allocations.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Quick Setup</h2>
+    <div class="panel">
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><strong>Install the APK</strong> from <a href="https://github.com/Thymesoni/X5LiteLauncher/releases/latest" style="color: var(--gold); text-decoration: underline;">GitHub Releases</a>.</div></li>
+        <li><span class="step-num">2</span><div><strong>Pick your target app &amp; button</strong> using the interactive X5 Lite blueprint (Single, Double, Long Press, or Combo).</div></li>
+        <li><span class="step-num">3</span><div><strong>Enable the Accessibility Service</strong> (<em>Settings → Accessibility → Installed apps → X5 Lite Button Launcher</em>). On Android 13+, if Android shows "Restricted setting", open App Info → <code>⋮</code> → <em>Allow restricted settings</em> first.</div></li>
+        <li><span class="step-num">4</span><div><strong>Press the GameSir button</strong> from anywhere on your phone to launch your app!</div></li>
+      </ol>
+    </div>
+
+    <h2 class="section-title">Permissions &amp; Transparency</h2>
+    <div class="panel">
+      <p style="color: var(--muted); font-size: 14px;">
+        Because sideloaded APKs with an Accessibility Service naturally trigger Google Play Protect warnings, every permission is minimal and verifiable directly from the public source and GitHub Actions builds:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Used?</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>INTERNET</code></td><td><strong>No</strong></td><td>App has zero network access and cannot send or collect any data.</td></tr>
+          <tr><td><code>BIND_ACCESSIBILITY_SERVICE</code></td><td>Yes</td><td>Hardware key filtering only (<code>flagRequestFilterKeyEvents</code>). Never reads screen text or window events.</td></tr>
+          <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>Optional</td><td>Optional OEM reliability toggle for Xiaomi/HyperOS, Samsung, and OnePlus background launches.</td></tr>
+          <tr><td>Storage / Contacts / Location / Mic</td><td><strong>No</strong></td><td>Not requested.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <span>X5 Lite Launcher • Open Source (MIT License)</span>
+      <span><a href="https://github.com/Thymesoni/X5LiteLauncher" style="color: var(--gold);">github.com/Thymesoni/X5LiteLauncher</a></span>
+    </footer>
+  </div>
+</body>
+</html>

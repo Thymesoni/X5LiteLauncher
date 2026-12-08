@@ -1,0 +1,14 @@
+.tools/
+.gradle/
+build/
+app/build/
+local.properties
+build-local.sh
+*.apk
+*.zip
+*.jks
+*.keystore
+SHA256SUMS.txt
+*.iml
+.idea/
+.DS_Store
